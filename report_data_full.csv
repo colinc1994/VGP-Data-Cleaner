@@ -1,0 +1,26 @@
+"boat_name" "report_url" "waters_subject_to_permit" "all_req_inspections" "missed_inspections" "conduct_routines" "scrubber" "untreated_graywater" "ows_question" "non_compliance" "biosample" "biocide" "biocide_maint"
+"ZUIDERDAM" "https://vgpenoi.epa.gov/ords/vgpenoi/f?p=187:84::::84:P84_CERT_ID:809063" "Y" "Y" NA "Once per week" "Y" "No" "Y" "N" "1" "0" "0"
+"AMERICAN INDEPENDENCE" "https://vgpenoi.epa.gov/ords/vgpenoi/f?p=187:84::::84:P84_CERT_ID:623132" "Y" "Y" NA "Once per week" "3N" "3Yes, untreated only" "3N" "N" NA NA NA
+"VOLENDAM" "https://vgpenoi.epa.gov/ords/vgpenoi/f?p=187:84::::84:P84_CERT_ID:809054" "Y" "Y" NA "Once per week" "Y" "No" "Y" "Y" "1" "0" "0"
+"NORWEGIAN BREAKAWAY" "https://vgpenoi.epa.gov/ords/vgpenoi/f?p=187:84::::84:P84_CERT_ID:828384" NA NA NA NA NA NA NA NA NA NA NA
+"VISION OF THE SEAS" NA NA NA NA NA NA NA NA NA NA NA NA
+"NORWEGIAN ESCAPE" "https://vgpenoi.epa.gov/ords/vgpenoi/f?p=187:84::::84:P84_CERT_ID:818399" "Y" "Y" NA "Once per week" "Y" "No" "Y" "N" "1" "0" "0"
+"SAPPHIRE PRINCESS" "https://vgpenoi.epa.gov/ords/vgpenoi/f?p=187:84::::84:P84_CERT_ID:818932" "Y" "Y" NA "Once per week" NA NA NA "Y" "2" "0" "0"
+"INDEPENDENCE OF THE SEAS" "https://vgpenoi.epa.gov/ords/vgpenoi/f?p=187:84::::84:P84_CERT_ID:814447" "Y" "Y" NA "Between once per day and once per week" "Y" "No" "Y" "Y" "1" "0" "0"
+"SEABOURN OVATION" "https://vgpenoi.epa.gov/ords/vgpenoi/f?p=187:84::::84:P84_CERT_ID:809536" "Y" "Y" NA "Once per week" "Y" "No" "Y" "N" "2" "0" "2"
+"SCENIC ECLIPSE" "https://vgpenoi.epa.gov/ords/vgpenoi/f?p=187:84::::84:P84_CERT_ID:452764" "N" "✦ Were all required routine inspections performed during this calendar year?" NA NA NA NA NA NA NA NA NA
+"STAR PRIDE" NA NA NA NA NA NA NA NA NA NA NA NA
+"CELEBRITY SILHOUETTE" "https://vgpenoi.epa.gov/ords/vgpenoi/f?p=187:84::::84:P84_CERT_ID:810809" "Y" "Y" NA "Once per week" "Y" "No" "Y" "N" "1" "0" "0"
+"AIDADIVA" "https://vgpenoi.epa.gov/ords/vgpenoi/f?p=187:84::::84:P84_CERT_ID:815541" "Y" NA NA NA NA "3No" NA "N" NA NA NA
+"VALIANT LADY" "https://vgpenoi.epa.gov/ords/vgpenoi/f?p=187:84::::84:P84_CERT_ID:769347" "Y" "Y" NA "Between once per day and once per week" "3Y" "3No" "3Y" "N" "1" "1" "0"
+"NORWEGIAN JEWEL" "https://vgpenoi.epa.gov/ords/vgpenoi/f?p=187:84::::84:P84_CERT_ID:818357" "Y" "Y" NA "Once per week" "Y" "No" "Y" "Y" NA NA NA
+"SILVER SHADOW" NA NA NA NA NA NA NA NA NA NA NA NA
+"SEVEN SEAS SPLENDOR" NA NA NA NA NA NA NA NA NA NA NA NA
+"AZAMARA JOURNEY" "https://vgpenoi.epa.gov/ords/vgpenoi/f?p=187:84::::84:P84_CERT_ID:769221" "Y" "Y" NA "Once per day" "N" "No" "Y" "N" "1" "0" "0"
+"VISTA" "https://vgpenoi.epa.gov/ords/vgpenoi/f?p=187:84::::84:P84_CERT_ID:818330" NA NA NA NA "Y" "No" "Y" "N" "0" "0" NA
+"LE BELLOT" "https://vgpenoi.epa.gov/ords/vgpenoi/f?p=187:84::::84:P84_CERT_ID:795166" "N" "✦ Were all required routine inspections performed during this calendar year?" NA NA NA NA NA NA NA NA NA
+"PEARL MIST" "https://vgpenoi.epa.gov/ords/vgpenoi/f?p=187:84::::84:P84_CERT_ID:768913" "Y" "Y" NA "More than once per day" "3N" "3No" "3Y" "N" NA NA NA
+"MAJESTIC PRINCESS" "https://vgpenoi.epa.gov/ords/vgpenoi/f?p=187:84::::84:P84_CERT_ID:818928" "Y" "Y" NA "Once per week" NA NA NA "N" "2" "0" "0"
+"VICTORY II" NA NA NA NA NA NA NA NA NA NA NA NA
+"VIKING MARS" "https://vgpenoi.epa.gov/ords/vgpenoi/f?p=187:84::::84:P84_CERT_ID:809729" "Y" "Y" NA "Once per week" "3Y" "3No" "3Y" "N" NA NA NA
+"Victory I" NA NA NA NA NA NA NA NA NA NA NA NA
