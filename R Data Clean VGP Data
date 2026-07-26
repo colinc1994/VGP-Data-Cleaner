@@ -1,0 +1,109 @@
+library(tidyverse)
+library(tabulapdf)
+# load in cleaned data
+load("cleaned_data.RData")
+
+# list the boat names
+cleaned_data$boat_name %>% unique()
+# table having the boat names and links to latest annual report
+annual_reports <- read.csv("REPORT_LIST1.txt",header = T) 
+# trim white space
+annual_reports$BOAT_NAME <- annual_reports$BOAT_NAME %>% trimws()
+annual_reports$LATEST_ANNUAL_REPORT <- annual_reports$LATEST_ANNUAL_REPORT %>% trimws()
+
+x = annual_reports$LATEST_ANNUAL_REPORT[2]
+y = annual_reports$LATEST_ANNUAL_REPORT[2]
+# make into function
+get_report_data <- function(x,y){
+  
+temp_tbls <- extract_tables(y)
+# first bit of data
+
+t1 <- temp_tbls %>% unlist()
+# question 1
+waters_subject_to_permit <- t1[which(grepl("Did your vessel operate in waters subject to this permit",t1))+1] %>% 
+  gsub("calendar year\\? ","",.) %>% suppressWarnings()
+if(length(waters_subject_to_permit)==0){waters_subject_to_permit <- NA}
+# question 2a
+all_req_inspections <- t1[which(grepl("Were all required routine inspections performed during this calendar year",t1))] %>% 
+  gsub("✦ Were all required routine inspections performed during this calendar year\\? ","",.) %>% suppressWarnings()
+if(length(all_req_inspections)==0){all_req_inspections <- NA}
+# question 2b
+missed_inspections <- t1[which(grepl("✧ If no, how many routine inspections were missed\\? ",t1))] %>% 
+  gsub("✧ If no, how many routine inspections were missed\\? ","",.) %>% suppressWarnings()
+if(length(missed_inspections)==0){missed_inspections <- NA}
+# question
+conduct_routines <- t1[which(grepl("2b. On average, how often did you conduct routine inspections in the last year\\? ",t1))] %>% 
+  gsub("2b. On average, how often did you conduct routine inspections in the last year\\? ","",.)
+if(length(conduct_routines)==0){conduct_routines <- NA}
+
+
+# scrubber question
+scrubber <- t1[which(grepl("b. Does this vessel have an exhaust gas scrubber\\? ",t1))] %>% 
+  gsub("b. Does this vessel have an exhaust gas scrubber\\? ","",.) %>% 
+  suppressWarnings()
+if(length(scrubber)==0){scrubber <- NA}
+# gray water question
+untreated_graywater <- t1[which(grepl("d. Did this vessel discharge treated or untreated graywater into US waters during this calendar year\\? ",t1))] %>% 
+  gsub("d. Did this vessel discharge treated or untreated graywater into US waters during this calendar year\\? ","",.) %>% 
+  suppressWarnings()
+if(length(untreated_graywater)==0){untreated_graywater <- NA}
+# oily water separator
+ows_question <- t1[which(grepl("c. Does this vessel have an oily water separator \\(OWS\\)\\? ",t1))] %>% 
+  gsub("c. Does this vessel have an oily water separator \\(OWS\\)\\? ","",.) %>% suppressWarnings()
+if(length(ows_question)==0){ows_question <- NA}
+
+# non compliance question
+non_compliance <- t1[which(grepl("8. Any instances of noncompliance this year\\? ",t1))] %>% 
+  gsub("8. Any instances of noncompliance this year\\? ","",.) %>% suppressWarnings()
+if(length(non_compliance)==0){non_compliance <- NA}
+biosample <- t1[which(grepl("✦ Number of Biological Monitoring Sampling Events: ",t1))] %>% 
+  gsub("✦ Number of Biological Monitoring Sampling Events: ","",.) %>% as.numeric() %>% suppressWarnings()
+if(length(biosample)==0){biosample <- NA}
+biocide <- t1[which(grepl("✦ Number of Initial Residual Biocide\\/Derivative Monitoring Events: ",t1))] %>% 
+  gsub("✦ Number of Initial Residual Biocide\\/Derivative Monitoring Events: ","",.) %>% as.numeric() %>% suppressWarnings()
+if(length(biocide)==0){biocide <- NA}
+biocide_maint <- t1[which(grepl("✦ Number of Maintenance Residual Biocide\\/Derivative Monitoring Events: ",t1))] %>% 
+  gsub("✦ Number of Maintenance Residual Biocide\\/Derivative Monitoring Events: ","",.) %>% as.numeric() %>% suppressWarnings()
+if(length(biocide_maint)==0){biocide_maint <- NA}
+# return as dataframe
+data.frame(boat_name = x,report_url = y,
+           waters_subject_to_permit = waters_subject_to_permit %>% as.character(), 
+           all_req_inspections = all_req_inspections%>% as.character(), 
+           missed_inspections = missed_inspections%>% as.character(), 
+           conduct_routines = conduct_routines%>% as.character(),
+           scrubber = scrubber%>% as.character(), 
+           untreated_graywater = untreated_graywater%>% as.character(),
+           ows_question = ows_question%>% as.character(),
+           non_compliance = non_compliance%>% as.character(), 
+           biosample = biosample%>% as.character(),
+           biocide = biocide%>% as.character(), 
+           biocide_maint = biocide_maint%>% as.character()
+           ) %>% return()
+}
+
+report_data_full <- lapply(1:nrow(annual_reports),function(i){print(i)
+  
+  
+  if(annual_reports$LATEST_ANNUAL_REPORT[i] != "n/a"){
+  get_report_data(annual_reports$BOAT_NAME[i], 
+                  annual_reports$LATEST_ANNUAL_REPORT[i]) %>% 
+    suppressWarnings() %>%
+    return()}
+  else{data.frame(boat_name = annual_reports$BOAT_NAME[i],report_url = NA,
+                  waters_subject_to_permit = NA, 
+                  all_req_inspections = NA, 
+                  missed_inspections = NA, 
+                  conduct_routines = NA,
+                  scrubber = NA, 
+                  untreated_graywater = NA,
+                  ows_question = NA,
+                  non_compliance = NA, 
+                  biosample = NA,
+                  biocide = NA, 
+                  biocide_maint = NA
+  ) %>% return()}
+  
+  
+}) %>% do.call(rbind,.)
+       
